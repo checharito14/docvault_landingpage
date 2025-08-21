@@ -1,60 +1,76 @@
-import { Button } from "@/components/ui/button";
+'use client';
+
 import Image from "next/image";
 import Link from "next/link";
+import { useState, useEffect } from "react";
 
 export function Header() {
+	const [isScrolled, setIsScrolled] = useState(false);
+
+	useEffect(() => {
+		const handleScroll = () => {
+			const scrollPosition = window.scrollY;
+			setIsScrolled(scrollPosition > 100);
+		};
+
+		window.addEventListener('scroll', handleScroll);
+		return () => window.removeEventListener('scroll', handleScroll);
+	}, []);
+
 	return (
-		<header className="sticky z-50" role="banner">
-			<div className="bg-white shadow-lg mx-auto">
-				<div className="px-6 py-4 flex items-center justify-between">
+		<header className="sticky top-4 z-50 px-4 transition-all duration-300" role="banner">
+			<div className={`backdrop-blur-md rounded-2xl shadow-lg mx-auto max-w-6xl transition-all duration-300 ${
+				isScrolled 
+					? 'bg-slate-900/95' 
+					: 'bg-slate-800'
+			}`}>
+				<div className={`px-6 flex items-center justify-between transition-all duration-300 ${
+					isScrolled ? 'py-2' : 'py-3'
+				}`}>
 					<div className="flex items-center space-x-3">
 						<Image
 							src="logo.svg"
 							alt="Logo DocVault"
-							width={60}
-							height={60}
+							width={isScrolled ? 50 : 70}
+							height={isScrolled ? 50 : 70}
+							className="transition-all duration-300"
 						/>
-						<span className="text-2xl font-bold text-slate-900">
-							DocVault
-						</span>
 					</div>
-					{/* Navegación principal */}
+
+					{/* Navegación principal - Se oculta en scroll en mobile */}
 					<nav
-						className="hidden md:flex items-center space-x-8"
+						className={`hidden md:flex items-center transition-all duration-300 ${
+							isScrolled ? 'space-x-6' : 'space-x-8'
+						}`}
 						role="navigation"
 						aria-label="Navegación principal"
 					>
 						<a
 							href="#features"
-							className="text-slate-600 hover:text-slate-900 transition-colors font-medium"
+							className={`hover:text-slate-300 transition-colors font-medium ${
+								isScrolled ? 'text-sm' : ''
+							}`}
 						>
 							Características
 						</a>
 						<Link
 							href="#pricing"
-							className="text-slate-600 hover:text-slate-900 transition-colors font-medium"
+							className={`text-white hover:text-slate-300 transition-colors font-medium ${
+								isScrolled ? 'text-sm' : ''
+							}`}
 						>
 							Precios
 						</Link>
+
 						<Link
 							href="#contact"
-							className="text-slate-600 hover:text-slate-900 transition-colors font-medium"
+							className={`text-white hover:text-slate-300 transition-colors font-medium ${
+								isScrolled ? 'text-sm' : ''
+							}`}
 						>
 							Contacto
 						</Link>
 					</nav>
-					{/* Botones de autenticación */}
-					<div className="flex items-center space-x-4">
-						<Button
-							variant="ghost"
-							className="text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-						>
-							Iniciar Sesión
-						</Button>
-						<Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-6">
-							Registrarse
-						</Button>
-					</div>
 				</div>
 			</div>
 		</header>

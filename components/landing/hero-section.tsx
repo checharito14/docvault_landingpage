@@ -105,7 +105,7 @@ export function HeroSection() {
 										src="/mainscreen.png"
 										alt="DocVault Application Interface"
 										fill
-										className="object-cover rounded-xl"
+										className="rounded-xl"
 										priority
 									/>
 									{/* Overlay sutil para integración */}

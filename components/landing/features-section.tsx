@@ -1,4 +1,4 @@
-import { Shield, Search, Users, Cloud, Lock, Zap } from "lucide-react"
+import { Shield, Search, Users, Cloud, Zap } from "lucide-react"
 
 interface FeatureCardProps {
   icon: React.ReactNode
@@ -40,7 +40,7 @@ export function FeaturesSection() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid gap-6" style={{gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))'}}>
           <FeatureCard
             icon={<Shield className="w-6 h-6 text-purple-400" aria-hidden="true" />}
             title="Seguridad Avanzada"
@@ -58,7 +58,9 @@ export function FeaturesSection() {
             title="Colaboración"
             description="Comparte y colabora en documentos con tu equipo de forma segura y controlada."
           />
-          
+        </div>
+        
+        <div className="grid gap-6 mt-6" style={{gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))'}}>
           <FeatureCard
             icon={<Cloud className="w-6 h-6 text-yellow-400" aria-hidden="true" />}
             title="Acceso Universal"
@@ -66,15 +68,9 @@ export function FeaturesSection() {
           />
           
           <FeatureCard
-            icon={<Lock className="w-6 h-6 text-red-400" aria-hidden="true" />}
-            title="Control de Versiones"
-            description="Mantén un historial completo de cambios y restaura versiones anteriores fácilmente."
-          />
-          
-          <FeatureCard
             icon={<Zap className="w-6 h-6 text-indigo-400" aria-hidden="true" />}
             title="Automatización"
-            description="Automatiza tareas repetitivas y organiza documentos con reglas inteligentes."
+            description="Automatiza tareas repetitivas y organiza documentos por categorías."
           />
         </div>
       </div>
