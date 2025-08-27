@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export function CTASection() {
 	return (
@@ -13,12 +14,19 @@ export function CTASection() {
 						Únete a miles de usuarios que ya confían en DocVault
 						para gestionar sus documentos.
 					</p>
-					<Button
-						size="xl"
-						className="bg-indigo-500 hover:bg-indigo-600 text-lg px-10 py-5"
+
+					<Link
+						href="https://github.com/checharito14/frontend_gestor_archivos/releases/download/v1.0.0/DocVault.exe"
+						target="_blank"
+						rel="noopener noreferrer"
 					>
-						Descargar
-					</Button>
+						<Button
+							size="xl"
+							className="bg-indigo-500 hover:bg-indigo-600 text-lg px-10 py-5 cursor-pointer"
+						>
+							Únete a DocVault
+						</Button>
+					</Link>
 				</div>
 			</div>
 		</section>

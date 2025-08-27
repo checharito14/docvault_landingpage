@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 // import { Badge } from "@/components/ui/badge";
 // import { Cloud, Shield, Users, FileText, CheckCircle } from "lucide-react";
 import Image from "next/image";
@@ -47,12 +48,19 @@ export function HeroSection() {
 								y siempre disponibles cuando los necesites.
 							</p>
 						</div>
-						<Button
-							size="lg"
-							className="bg-indigo-500 hover:bg-indigo-600 text-lg px-8 py-3"
+						<Link
+							href="https://github.com/checharito14/frontend_gestor_archivos/releases/download/v1.0.0/DocVault.exe"
+							target="_blank"
+							rel="noopener noreferrer"
 						>
-							Descargar ahora
-						</Button>
+							<Button
+								size="lg"
+								className="bg-indigo-500 hover:bg-indigo-600 text-lg px-8 py-3
+								cursor-pointer"
+							>
+								Descargar ahora
+							</Button>
+						</Link>
 					</div>
 
 					<div className="relative">
@@ -98,7 +106,7 @@ export function HeroSection() {
 										<div className="w-4 h-4 bg-slate-600/60 rounded"></div>
 									</div>
 								</div>
-								
+
 								{/* Imagen principal de la aplicación */}
 								<div className="relative bg-white/5 rounded-2xl p-2 min-h-[400px] overflow-hidden">
 									<Image
