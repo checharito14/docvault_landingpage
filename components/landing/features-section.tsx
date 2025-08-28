@@ -29,7 +29,7 @@ function FeatureCard({ icon, title, description }: FeatureCardProps) {
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="py-20 bg-slate-800/50" itemScope itemType="https://schema.org/ItemList">
+    <section id="features" className="py-20 px-10 bg-slate-800/50" itemScope itemType="https://schema.org/ItemList">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-white mb-4" itemProp="name">

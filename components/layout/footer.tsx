@@ -3,7 +3,7 @@ import Image from "next/image";
 export function Footer() {
 	return (
 		<footer
-			className="bg-slate-800 border-t border-slate-700 py-12"
+			className="bg-slate-800 border-t border-slate-700 py-12 px-11"
 			role="contentinfo"
 			itemScope
 			itemType="https://schema.org/Organization"

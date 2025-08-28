@@ -7,7 +7,7 @@ import Image from "next/image";
 export function HeroSection() {
 	return (
 		<section
-			className="relative py-20 overflow-hidden bg-cover bg-center bg-no-repeat"
+			className="relative py-20 overflow-hidden bg-cover bg-center bg-no-repeat px-10"
 			style={{ backgroundImage: "url(/bak2.svg)" }}
 			itemScope
 			itemType="https://schema.org/SoftwareApplication"
